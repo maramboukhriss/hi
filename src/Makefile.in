@@ -86,7 +86,7 @@ POST_INSTALL = :
 NORMAL_UNINSTALL = :
 PRE_UNINSTALL = :
 POST_UNINSTALL = :
-bin_PROGRAMS = projet1$(EXEEXT)
+bin_PROGRAMS = project1$(EXEEXT)
 subdir = src
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/configure.in
@@ -99,11 +99,11 @@ CONFIG_CLEAN_FILES =
 CONFIG_CLEAN_VPATH_FILES =
 am__installdirs = "$(DESTDIR)$(bindir)"
 PROGRAMS = $(bin_PROGRAMS)
-am_projet1_OBJECTS = main.$(OBJEXT) support.$(OBJEXT) \
+am_project1_OBJECTS = main.$(OBJEXT) support.$(OBJEXT) \
 	interface.$(OBJEXT) callbacks.$(OBJEXT)
-projet1_OBJECTS = $(am_projet1_OBJECTS)
+project1_OBJECTS = $(am_project1_OBJECTS)
 am__DEPENDENCIES_1 =
-projet1_DEPENDENCIES = $(am__DEPENDENCIES_1)
+project1_DEPENDENCIES = $(am__DEPENDENCIES_1)
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
 am__v_P_0 = false
@@ -132,8 +132,8 @@ AM_V_CCLD = $(am__v_CCLD_@AM_V@)
 am__v_CCLD_ = $(am__v_CCLD_@AM_DEFAULT_V@)
 am__v_CCLD_0 = @echo "  CCLD    " $@;
 am__v_CCLD_1 = 
-SOURCES = $(projet1_SOURCES)
-DIST_SOURCES = $(projet1_SOURCES)
+SOURCES = $(project1_SOURCES)
+DIST_SOURCES = $(project1_SOURCES)
 am__can_run_installinfo = \
   case $$AM_UPDATE_INFO_DIR in \
     n|no|NO) false;; \
@@ -277,13 +277,13 @@ INCLUDES = \
 	-DPACKAGE_LOCALE_DIR=\""$(prefix)/$(DATADIRNAME)/locale"\" \
 	@PACKAGE_CFLAGS@
 
-projet1_SOURCES = \
+project1_SOURCES = \
 	main.c \
 	support.c support.h \
 	interface.c interface.h \
 	callbacks.c callbacks.h
 
-projet1_LDADD = @PACKAGE_LIBS@ $(INTLLIBS)
+project1_LDADD = @PACKAGE_LIBS@ $(INTLLIBS)
 all: all-am
 
 .SUFFIXES:
@@ -360,9 +360,9 @@ uninstall-binPROGRAMS:
 clean-binPROGRAMS:
 	-test -z "$(bin_PROGRAMS)" || rm -f $(bin_PROGRAMS)
 
-projet1$(EXEEXT): $(projet1_OBJECTS) $(projet1_DEPENDENCIES) $(EXTRA_projet1_DEPENDENCIES) 
-	@rm -f projet1$(EXEEXT)
-	$(AM_V_CCLD)$(LINK) $(projet1_OBJECTS) $(projet1_LDADD) $(LIBS)
+project1$(EXEEXT): $(project1_OBJECTS) $(project1_DEPENDENCIES) $(EXTRA_project1_DEPENDENCIES) 
+	@rm -f project1$(EXEEXT)
+	$(AM_V_CCLD)$(LINK) $(project1_OBJECTS) $(project1_LDADD) $(LIBS)
 
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)

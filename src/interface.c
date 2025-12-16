@@ -27,58 +27,55 @@
   g_object_set_data (G_OBJECT (component), name, widget)
 
 GtkWidget*
-create_MyWindow (void)
+create_mywindow (void)
 {
-  GtkWidget *MyWindow;
+  GtkWidget *mywindow;
   GtkWidget *fixed1;
-  GtkWidget *labelNom;
-  GtkWidget *entryNom;
-  GtkWidget *buttonHello;
-  GtkWidget *labelHello;
+  GtkWidget *entrynom;
+  GtkWidget *labelnom;
+  GtkWidget *buttonhello;
+  GtkWidget *labelhello;
 
-  MyWindow = gtk_window_new (GTK_WINDOW_TOPLEVEL);
-  gtk_window_set_title (GTK_WINDOW (MyWindow), _("MyFirstExample"));
+  mywindow = gtk_window_new (GTK_WINDOW_TOPLEVEL);
+  gtk_window_set_title (GTK_WINDOW (mywindow), _("myFirstExample"));
 
   fixed1 = gtk_fixed_new ();
   gtk_widget_show (fixed1);
-  gtk_container_add (GTK_CONTAINER (MyWindow), fixed1);
+  gtk_container_add (GTK_CONTAINER (mywindow), fixed1);
 
-  labelNom = gtk_label_new (_("Votre nom:"));
-  gtk_widget_show (labelNom);
-  gtk_fixed_put (GTK_FIXED (fixed1), labelNom, 40, 40);
-  gtk_widget_set_size_request (labelNom, 96, 25);
+  entrynom = gtk_entry_new ();
+  gtk_widget_show (entrynom);
+  gtk_fixed_put (GTK_FIXED (fixed1), entrynom, 112, 104);
+  gtk_widget_set_size_request (entrynom, 160, 27);
+  gtk_entry_set_invisible_char (GTK_ENTRY (entrynom), 8226);
 
-  entryNom = gtk_entry_new ();
-  gtk_widget_show (entryNom);
-  gtk_fixed_put (GTK_FIXED (fixed1), entryNom, 136, 40);
-  gtk_widget_set_size_request (entryNom, 160, 27);
-  gtk_entry_set_invisible_char (GTK_ENTRY (entryNom), 8226);
+  labelnom = gtk_label_new (_("Votre nom:"));
+  gtk_widget_show (labelnom);
+  gtk_fixed_put (GTK_FIXED (fixed1), labelnom, 0, 96);
+  gtk_widget_set_size_request (labelnom, 112, 33);
 
-  buttonHello = gtk_button_new_with_mnemonic (_("Say Hello!"));
-  gtk_widget_show (buttonHello);
-  gtk_fixed_put (GTK_FIXED (fixed1), buttonHello, 144, 120);
-  gtk_widget_set_size_request (buttonHello, 112, 37);
+  buttonhello = gtk_button_new_with_mnemonic (_("say Hello!"));
+  gtk_widget_show (buttonhello);
+  gtk_fixed_put (GTK_FIXED (fixed1), buttonhello, 152, 184);
+  gtk_widget_set_size_request (buttonhello, 88, 29);
 
-  labelHello = gtk_label_new (_("Hello!"));
-  gtk_widget_show (labelHello);
-  gtk_fixed_put (GTK_FIXED (fixed1), labelHello, 144, 208);
-  gtk_widget_set_size_request (labelHello, 128, 49);
+  labelhello = gtk_label_new (_("Hello!"));
+  gtk_widget_show (labelhello);
+  gtk_fixed_put (GTK_FIXED (fixed1), labelhello, 168, 256);
+  gtk_widget_set_size_request (labelhello, 57, 25);
 
-  g_signal_connect ((gpointer) buttonHello, "clicked",
-                    G_CALLBACK (on_buttonHello_clicked),
-                    NULL);
-  g_signal_connect ((gpointer) buttonHello, "clicked",
-                    G_CALLBACK (on_buttonHello_clicked),
+  g_signal_connect ((gpointer) buttonhello, "clicked",
+                    G_CALLBACK (on_buttonhello_clicked),
                     NULL);
 
   /* Store pointers to all widgets, for use by lookup_widget(). */
-  GLADE_HOOKUP_OBJECT_NO_REF (MyWindow, MyWindow, "MyWindow");
-  GLADE_HOOKUP_OBJECT (MyWindow, fixed1, "fixed1");
-  GLADE_HOOKUP_OBJECT (MyWindow, labelNom, "labelNom");
-  GLADE_HOOKUP_OBJECT (MyWindow, entryNom, "entryNom");
-  GLADE_HOOKUP_OBJECT (MyWindow, buttonHello, "buttonHello");
-  GLADE_HOOKUP_OBJECT (MyWindow, labelHello, "labelHello");
+  GLADE_HOOKUP_OBJECT_NO_REF (mywindow, mywindow, "mywindow");
+  GLADE_HOOKUP_OBJECT (mywindow, fixed1, "fixed1");
+  GLADE_HOOKUP_OBJECT (mywindow, entrynom, "entrynom");
+  GLADE_HOOKUP_OBJECT (mywindow, labelnom, "labelnom");
+  GLADE_HOOKUP_OBJECT (mywindow, buttonhello, "buttonhello");
+  GLADE_HOOKUP_OBJECT (mywindow, labelhello, "labelhello");
 
-  return MyWindow;
+  return mywindow;
 }
 

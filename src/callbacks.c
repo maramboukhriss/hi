@@ -1,12 +1,15 @@
-#ifdef HAVE_CONFIG_H
-#include <config.h>
+#ifndef HAVE_CONFIG_H
+# include <config.h>
 #endif
-#include <gtk/gtk.h>
+
+#include<gtk/gtk.h>
+
 #include "callbacks.h"
 #include "interface.h"
 #include "support.h"
 #include "greeting.h"
-void on_buttonhello_clicked(GtkWidget*objet_graphique,gpointer user_data)
+
+void on_buttonhello_clicked(GtkWidget*objet_graphique,gpointeruser_data)
 {
     GtkWidget* input;
     GtkWidget* output;
@@ -17,6 +20,6 @@ void on_buttonhello_clicked(GtkWidget*objet_graphique,gpointer user_data)
     strcpy(nom,gtk_entry_get_text(GTK_ENTRY(input)));
     sayHello(nom,hello);
     gtk_label_set_text(GTK_LABEL(output), hello);
-
 }
+
 

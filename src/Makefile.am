@@ -5,14 +5,14 @@ INCLUDES = \
 	-DPACKAGE_LOCALE_DIR=\""$(prefix)/$(DATADIRNAME)/locale"\" \
 	@PACKAGE_CFLAGS@
 
-bin_PROGRAMS = projet1
+bin_PROGRAMS = project1
 
-projet1_SOURCES = \
+project1_SOURCES = \
 	main.c \
 	support.c support.h \
 	interface.c interface.h \
 	callbacks.c callbacks.h
 	greeting.c greeting.h
 
-projet1_LDADD = @PACKAGE_LIBS@ $(INTLLIBS)
+project1_LDADD = @PACKAGE_LIBS@ $(INTLLIBS)
 

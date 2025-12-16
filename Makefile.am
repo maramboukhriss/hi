@@ -4,8 +4,8 @@ SUBDIRS = src po
 
 EXTRA_DIST = \
 	autogen.sh \
-	projet1.glade \
-	projet1.gladep
+	project1.glade \
+	project1.gladep
 
 install-data-local:
 	@$(NORMAL_INSTALL)

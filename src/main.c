@@ -15,7 +15,7 @@
 int
 main (int argc, char *argv[])
 {
-  GtkWidget *MyWindow;
+  GtkWidget *mywindow;
 
 #ifdef ENABLE_NLS
   bindtextdomain (GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR);
@@ -33,8 +33,8 @@ main (int argc, char *argv[])
    * (except popup menus), just so that you see something after building
    * the project. Delete any components that you don't want shown initially.
    */
-  MyWindow = create_MyWindow ();
-  gtk_widget_show (MyWindow);
+  mywindow = create_mywindow ();
+  gtk_widget_show (mywindow);
 
   gtk_main ();
   return 0;
